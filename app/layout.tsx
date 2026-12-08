@@ -11,8 +11,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Neo Frank D. Uy — Full-Stack Developer",
-  description: "Neo Frank D. Uy builds thoughtful full-stack web applications.",
+  title: "~/neo.dev — Neo Frank D. Uy | Full-Stack Developer",
+  description:
+    "Neo Frank D. Uy builds scalable full-stack web applications with Laravel, React, Next.js and TypeScript. Based in Cebu City, Philippines.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

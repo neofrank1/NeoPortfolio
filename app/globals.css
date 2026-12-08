@@ -227,6 +227,42 @@ body {
 }
 #timeline-progress { transition: height 0.2s ease-out; }
 
+/* Honest / corporate copy swap */
+.copy-swap { transition: opacity 0.15s ease; }
+
+/* Confetti */
+@keyframes confettiFall {
+  0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--dx, 40px), 240px, 0) rotate(540deg); opacity: 0; }
+}
+.confetti-piece {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 60;
+  animation: confettiFall 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Clean resume: print only the resume panel */
+@media print {
+  body * { visibility: hidden !important; }
+  #resume-printable, #resume-printable * { visibility: visible !important; }
+  #resume-printable {
+    position: fixed;
+    inset: 0;
+    background: white !important;
+    color: #111827 !important;
+    padding: 24px !important;
+    box-shadow: none !important;
+    border: none !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  #resume-printable * { color: #111827 !important; border-color: #d1d5db !important; background: transparent !important; }
+}
+
 .portfolio :focus-visible {
   outline: 2px solid #34d399;
   outline-offset: 3px;
