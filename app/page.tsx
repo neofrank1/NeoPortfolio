@@ -46,7 +46,7 @@ import {
 } from "simple-icons/icons";
 import type { CSSProperties, FormEvent, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from "react";
 
-const EMAIL = "neofrank.uy@dev.ph";
+const EMAIL = "neofrankuy21@gmail.com";
 const GITHUB_URL = "https://github.com/neofrank1";
 const LINKEDIN_URL = "https://www.linkedin.com/in/neo-frank-uy/";
 
