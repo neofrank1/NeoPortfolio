@@ -1,6 +1,49 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ArrowDown,
+  ArrowRight,
+  Code2,
+  Coffee,
+  Container,
+  Copy,
+  Database,
+  Flame,
+  GraduationCap,
+  Mail,
+  MessagesSquare,
+  Moon,
+  Printer,
+  Server,
+  Sparkles,
+  Sun,
+  Wrench,
+  X,
+  Zap,
+} from "lucide-react";
+import type { SimpleIcon } from "simple-icons";
+import {
+  siClaude,
+  siDocker,
+  siGit,
+  siGithub,
+  siGooglegemini,
+  siHeroui,
+  siJavascript,
+  siLaravel,
+  siLinux,
+  siMysql,
+  siNextdotjs,
+  siNodedotjs,
+  siPhp,
+  siPostgresql,
+  siPrisma,
+  siReact,
+  siTailwindcss,
+  siTypescript,
+  siVite,
+} from "simple-icons/icons";
 import type { CSSProperties, FormEvent, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from "react";
 
 const EMAIL = "neofrank.uy@dev.ph";
@@ -10,72 +53,6 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/neo-frank-uy/";
 /* ------------------------------------------------------------------ */
 /* Content                                                             */
 /* ------------------------------------------------------------------ */
-
-/* Icons taken from the design file. */
-function Svg({ className, fill = false, strokeWidth = 2, children }: { className?: string; fill?: boolean; strokeWidth?: number; children: ReactNode }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill={fill ? "currentColor" : "none"}
-      stroke={fill ? undefined : "currentColor"}
-      strokeWidth={fill ? undefined : strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {children}
-    </svg>
-  );
-}
-
-type IconProps = { className?: string };
-const MoonIcon = ({ className }: IconProps) => (
-  <Svg className={className} strokeWidth={1.8}><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></Svg>
-);
-const ArrowRightIcon = ({ className }: IconProps) => (
-  <Svg className={className} strokeWidth={2.2}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></Svg>
-);
-const FileIcon = ({ className }: IconProps) => (
-  <Svg className={className}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></Svg>
-);
-const GithubIcon = ({ className }: IconProps) => (
-  <Svg className={className} fill>
-    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-  </Svg>
-);
-const LinkedinIcon = ({ className }: IconProps) => (
-  <Svg className={className} fill>
-    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-  </Svg>
-);
-const MailIcon = ({ className }: IconProps) => (
-  <Svg className={className}><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></Svg>
-);
-const CopyIcon = ({ className }: IconProps) => (
-  <Svg className={className}><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></Svg>
-);
-const CodeIcon = ({ className }: IconProps) => (
-  <Svg className={className}><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></Svg>
-);
-const ServerIcon = ({ className }: IconProps) => (
-  <Svg className={className}>
-    <rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
-    <line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" />
-  </Svg>
-);
-const DatabaseIcon = ({ className }: IconProps) => (
-  <Svg className={className}><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></Svg>
-);
-const WrenchIcon = ({ className }: IconProps) => (
-  <Svg className={className}><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></Svg>
-);
-const SparklesIcon = ({ className }: IconProps) => (
-  <Svg className={className}><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" /></Svg>
-);
-const GradCapIcon = ({ className }: IconProps) => (
-  <Svg className={className} strokeWidth={1.8}><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></Svg>
-);
 
 type Copy = { honest: string; corp: string };
 type Project = {
@@ -191,7 +168,7 @@ const whyMe = [
   {
     tag: "01 // ACCOUNTABILITY",
     tagClass: "bg-emerald-500/10 border-emerald-500/25 text-emerald-400",
-    emoji: "🐳",
+    icon: Container,
     title: "Zero “It Works on My Machine” Excuses",
     blurb: {
       honest: "I containerize with Docker, test edge cases before demo day, and ship production-ready builds—not broken localhost screenshots.",
@@ -201,7 +178,7 @@ const whyMe = [
   {
     tag: "02 // END_TO_END",
     tagClass: "bg-indigo-500/10 border-indigo-500/25 text-indigo-300",
-    emoji: "⚡",
+    icon: Zap,
     title: "Full-Stack Means No Finger-Pointing",
     blurb: {
       honest: "When a button breaks, the frontend dev can’t blame the backend dev—because they’re both me. One person owns your database, API, and UI.",
@@ -211,7 +188,7 @@ const whyMe = [
   {
     tag: "03 // TRANSLATOR",
     tagClass: "bg-amber-500/10 border-amber-500/25 text-amber-300",
-    emoji: "🗣️",
+    icon: MessagesSquare,
     title: "Speaks Both “Business” and “Binary”",
     blurb: {
       honest: "I won’t bury you in jargon about polymorphic database indexes unless you ask. You get plain-English updates, clear timelines, and real ROI.",
@@ -221,11 +198,11 @@ const whyMe = [
 ];
 
 const stacks = [
-  { icon: CodeIcon, name: "Frontend", tags: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HeroUI"] },
-  { icon: ServerIcon, name: "Backend", tags: ["PHP", "Laravel", "Node.js", "REST APIs"] },
-  { icon: DatabaseIcon, name: "Database", tags: ["PostgreSQL", "MySQL", "Prisma", "SQL"] },
-  { icon: WrenchIcon, name: "Tools", tags: ["Git", "GitHub", "Docker", "Linux", "Vite"] },
-  { icon: SparklesIcon, name: "AI Force Multipliers", tags: ["Claude", "Codex", "ChatGPT", "Gemini", "Prompt Engineering"] },
+  { icon: Code2, name: "Frontend", tags: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HeroUI"] },
+  { icon: Server, name: "Backend", tags: ["PHP", "Laravel", "Node.js", "REST APIs"] },
+  { icon: Database, name: "Database", tags: ["PostgreSQL", "MySQL", "Prisma", "SQL"] },
+  { icon: Wrench, name: "Tools", tags: ["Git", "GitHub", "Docker", "Linux", "Vite"] },
+  { icon: Sparkles, name: "AI Force Multipliers", tags: ["Claude", "Codex", "ChatGPT", "Gemini", "Prompt Engineering"] },
 ];
 
 const fieldNotes: Record<string, string> = {
@@ -255,32 +232,26 @@ const fieldNotes: Record<string, string> = {
   "Prompt Engineering": "Prompt Engineering: Turning AI into a reliable junior dev I strictly code-review.",
 };
 
-/* Glyph shown inside each tech pill (as in the design file). */
-const pillGlyphs: Record<string, { g: string; c: string }> = {
-  React: { g: "⚛", c: "text-sky-400" },
-  "Next.js": { g: "N", c: "text-white font-bold" },
-  TypeScript: { g: "TS", c: "text-blue-400 font-bold" },
-  JavaScript: { g: "JS", c: "text-amber-300 font-bold" },
-  "Tailwind CSS": { g: "≈", c: "text-cyan-400" },
-  HeroUI: { g: "◈", c: "text-zinc-200" },
-  PHP: { g: "php", c: "text-indigo-300" },
-  Laravel: { g: "❖", c: "text-rose-400" },
-  "Node.js": { g: "⬡", c: "text-emerald-400" },
-  "REST APIs": { g: "</>", c: "text-zinc-400" },
-  PostgreSQL: { g: "🐘", c: "text-sky-300" },
-  MySQL: { g: "🐬", c: "text-amber-400" },
-  Prisma: { g: "△", c: "text-teal-300" },
-  SQL: { g: "</>", c: "text-zinc-400" },
-  Git: { g: "⎇", c: "text-orange-400" },
-  GitHub: { g: "●", c: "text-zinc-200" },
-  Docker: { g: "🐳", c: "text-sky-400" },
-  Linux: { g: "🐧", c: "text-amber-300" },
-  Vite: { g: "⚡", c: "text-purple-400" },
-  Claude: { g: "✺", c: "text-amber-400" },
-  Codex: { g: "</>", c: "text-zinc-400" },
-  ChatGPT: { g: "</>", c: "text-emerald-400" },
-  Gemini: { g: "✦", c: "text-indigo-400" },
-  "Prompt Engineering": { g: "</>", c: "text-zinc-400" },
+const technologyIcons: Record<string, SimpleIcon> = {
+  React: siReact,
+  "Next.js": siNextdotjs,
+  TypeScript: siTypescript,
+  JavaScript: siJavascript,
+  "Tailwind CSS": siTailwindcss,
+  HeroUI: siHeroui,
+  PHP: siPhp,
+  Laravel: siLaravel,
+  "Node.js": siNodedotjs,
+  PostgreSQL: siPostgresql,
+  MySQL: siMysql,
+  Prisma: siPrisma,
+  Git: siGit,
+  GitHub: siGithub,
+  Docker: siDocker,
+  Linux: siLinux,
+  Vite: siVite,
+  Claude: siClaude,
+  Gemini: siGooglegemini,
 };
 
 const experience = [
@@ -346,6 +317,22 @@ const PROFILE_SNIPPET = `const developer = {
 /* ------------------------------------------------------------------ */
 /* Small helpers                                                       */
 /* ------------------------------------------------------------------ */
+
+function BrandIcon({ icon, className = "size-3.5 fill-current" }: { icon: SimpleIcon; className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path d={icon.path} />
+    </svg>
+  );
+}
+
+function LinkedInIcon({ className = "size-3.5" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" />
+    </svg>
+  );
+}
 
 function spotlight(e: ReactMouseEvent<HTMLElement>) {
   const rect = e.currentTarget.getBoundingClientRect();
@@ -475,7 +462,7 @@ function CloseButton({ onClick, label }: { onClick: () => void; label: string })
       aria-label={label}
       className="w-8 h-8 rounded-lg border border-white/10 hover:bg-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white transition"
     >
-      <span aria-hidden="true">✕</span>
+      <X size={16} aria-hidden="true" />
     </button>
   );
 }
@@ -798,7 +785,7 @@ export default function Home() {
               className="w-9 h-9 rounded-lg border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.06] hover:border-white/20 flex items-center justify-center text-zinc-300 hover:text-white transition-all duration-300 active:scale-90"
             >
               <span className="transition-transform duration-500" style={{ transform: midnight ? "rotate(180deg) scale(1.1)" : "rotate(0deg) scale(1)" }}>
-                <MoonIcon className="w-4 h-4" />
+                {midnight ? <Sun size={16} /> : <Moon size={16} />}
               </span>
             </button>
           </div>
@@ -860,7 +847,7 @@ export default function Home() {
               <div className="hero-stagger flex flex-wrap items-center gap-3.5 pt-1" style={stagger(400)}>
                 <button type="button" onClick={() => openContact(false)} className={`${primaryBtn} px-5 py-2.5`}>
                   <span>Hire Me Before My Coffee Runs Out</span>
-                  <ArrowRightIcon className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -868,21 +855,21 @@ export default function Home() {
                   className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/10 bg-[var(--bg-card)] hover:bg-[var(--bg-card-inner)] hover:border-white/25 text-zinc-200 font-mono text-xs sm:text-[13px] font-medium transition-all duration-300 active:scale-95"
                 >
                   <span>View Clean Resume (HR Safe)</span>
-                  <FileIcon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-emerald-400 transition-transform duration-300 group-hover:translate-y-0.5" />
+                  <ArrowDown size={14} className="text-zinc-400 group-hover:text-emerald-400 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
                 </button>
               </div>
 
               <div className="hero-stagger flex flex-wrap items-center gap-2.5 pt-1" style={stagger(480)}>
                 <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={pillBase}>
-                  <GithubIcon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-emerald-400 transition-colors" />
+                  <BrandIcon icon={siGithub} className="size-3.5 fill-current text-zinc-400 group-hover:text-emerald-400 transition-colors" />
                   <span>github</span>
                 </a>
                 <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={pillBase}>
-                  <LinkedinIcon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-emerald-400 transition-colors" />
+                  <LinkedInIcon className="size-3.5 text-zinc-400 group-hover:text-emerald-400 transition-colors" />
                   <span>linkedin</span>
                 </a>
                 <button type="button" onClick={() => copyText(EMAIL, `Copied ${EMAIL}`)} className={pillBase}>
-                  <MailIcon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-emerald-400 transition-colors" />
+                  <Mail size={14} className="text-zinc-400 group-hover:text-emerald-400 transition-colors" aria-hidden="true" />
                   <span>copy_email</span>
                 </button>
               </div>
@@ -903,7 +890,7 @@ export default function Home() {
                     title="Copy profile.ts"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono text-zinc-500 hover:text-emerald-400 hover:bg-white/[0.05] transition-colors"
                   >
-                    <CopyIcon className="w-3 h-3" />
+                    <Copy size={12} aria-hidden="true" />
                     <span>{copyLabel}</span>
                   </button>
                 </div>
@@ -958,11 +945,14 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {whyMe.map((item, i) => {
+              const Icon = item.icon;
               return (
                 <div key={item.tag} onMouseMove={spotlight} className="spotlight-card reveal-up rounded-2xl p-6" style={reveal(50 + i * 80)}>
                   <div className="flex items-center justify-between mb-4">
                     <span className={`px-2.5 py-1 rounded-md border font-mono text-[10px] ${item.tagClass}`}>{item.tag}</span>
-                    <span className="text-lg" aria-hidden="true">{item.emoji}</span>
+                    <span className="category-icon-box w-8 h-8 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300">
+                      <Icon size={16} aria-hidden="true" />
+                    </span>
                   </div>
                   <h3 className="font-mono text-base font-semibold text-white mb-2.5">{item.title}</h3>
                   <p className={`${swapClass} font-mono text-xs leading-relaxed text-zinc-400`}>{t(item.blurb)}</p>
@@ -1082,7 +1072,7 @@ export default function Home() {
                   style={reveal(50 + i * 75)}
                 >
                   <div className="category-icon-box w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300 mb-5">
-                    <CategoryIcon className="w-4 h-4" />
+                    <CategoryIcon size={16} aria-hidden="true" />
                   </div>
                   <h3 className="font-mono text-base font-semibold text-white mb-4">{stack.name}</h3>
                   <div className="flex flex-wrap gap-2 font-mono text-[11px] text-zinc-300">
@@ -1095,7 +1085,7 @@ export default function Home() {
                         onClick={() => setSkillNote(fieldNotes[tag])}
                         className="tech-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md"
                       >
-                        <span className={pillGlyphs[tag].c} aria-hidden="true">{pillGlyphs[tag].g}</span>
+                        {technologyIcons[tag] ? <BrandIcon icon={technologyIcons[tag]} /> : <Code2 size={14} aria-hidden="true" />}
                         {tag}
                       </button>
                     ))}
@@ -1149,7 +1139,7 @@ export default function Home() {
                 <div onMouseMove={spotlight} className="spotlight-card rounded-2xl p-6 mt-6">
                   <div className="flex items-start gap-4">
                     <div className="category-icon-box shrink-0 w-10 h-10 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300">
-                      <GradCapIcon className="w-5 h-5" />
+                      <GraduationCap size={20} aria-hidden="true" />
                     </div>
                     <div>
                       <span className="font-mono text-[11px] text-zinc-400">Aug 2023</span>
@@ -1212,7 +1202,7 @@ export default function Home() {
                       <button key={u.urgency} type="button" aria-pressed={urgencyIdx === i} onClick={() => setUrgencyIdx(i)} className={`${choice(urgencyIdx === i)} px-3 py-2.5 text-center`}>
                         <span className="flex items-center justify-center gap-1 font-semibold text-[12px]">
                           {u.title}
-                          {u.hot && <span aria-hidden="true">🔥</span>}
+                          {u.hot && <Flame size={12} className="text-amber-400" aria-hidden="true" />}
                         </span>
                         <span className="block text-[10px] text-zinc-400 mt-0.5">{u.sub}</span>
                       </button>
@@ -1235,7 +1225,7 @@ export default function Home() {
                     <div className="flex items-center justify-between gap-3">
                       <dt className="text-zinc-400">Caffeine Required:</dt>
                       <dd className="text-amber-300 font-semibold inline-flex items-center gap-1.5">
-                        {cups} Iced Americanos <span aria-hidden="true">☕</span>
+                        {cups} Iced Americanos <Coffee size={13} aria-hidden="true" />
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-3">
@@ -1354,7 +1344,7 @@ export default function Home() {
                 onClick={() => window.print()}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-mono text-xs font-semibold transition"
               >
-                <span aria-hidden="true">🖨</span>
+                <Printer size={14} aria-hidden="true" />
                 Print / Save PDF
               </button>
               <CloseButton onClick={() => setResumeOpen(false)} label="Close resume" />
