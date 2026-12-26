@@ -106,29 +106,9 @@ const projects: Project[] = [
       "Restore stock automatically when an order is voided or refunded",
     ],
     tags: ["Laravel", "React", "TypeScript", "Inertia.js", "Tailwind CSS"],
-    status: "In active development",
-    dot: "bg-emerald-400 animate-pulse",
+    status: "Not live yet",
+    dot: "bg-amber-400",
     mock: <RegisterMock />,
-  },
-  {
-    key: "inventory",
-    title: "Inventory & Sales Management System",
-    roi: "ROI: Zero manual spreadsheet formulas broken",
-    blurb: {
-      honest: "Replacing error-prone spreadsheets before Karen from accounting loses her mind. Tracks stock, POS sales, and automated reports in real time.",
-      corp: "An end-to-end operations platform for tracking SKU stock levels, processing sales transactions, and generating automated financial reports.",
-    },
-    modalDesc:
-      "Built to rescue businesses from fragile spreadsheets. Tracks SKUs, supplier restocks, POS sales, and automated profit/loss reports.",
-    highlights: [
-      "Eliminated manual stock reconciliation errors with transactional MySQL ledger entries",
-      "Role-based permissions for cashiers, warehouse staff, and managers",
-      "Fast React + TypeScript dashboard backed by clean Laravel REST APIs",
-    ],
-    tags: ["Laravel", "React", "TypeScript", "MySQL"],
-    status: "In active development",
-    dot: "bg-emerald-400 animate-pulse",
-    mock: <AppMock title="Inventory Overview" action="+ New item" />,
   },
   {
     key: "movieflix",
