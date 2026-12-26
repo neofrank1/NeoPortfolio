@@ -65,34 +65,50 @@ type Project = {
   tags: string[];
   status: string;
   dot: string;
-  mock: "app" | "movies";
-  mockTitle: string;
-  mockAction: string;
+  mock: ReactNode;
   demoUrl?: string;
 };
 
 const projects: Project[] = [
   {
-    key: "inventory",
-    title: "Inventory & Sales Management System",
-    roi: "ROI: Zero manual spreadsheet formulas broken",
+    key: "asasakay",
+    title: "AsaSakay",
+    roi: "ROI: Find where to board without a route code",
     blurb: {
-      honest: "Replacing error-prone spreadsheets before Karen from accounting loses her mind. Tracks stock, POS sales, and automated reports in real time.",
-      corp: "An end-to-end operations platform for tracking SKU stock levels, processing sales transactions, and generating automated financial reports.",
+      honest: "Right jeepney, wrong side of the road? Drop a pin in Mandaue to check nearby boarding spots and see which way each jeepney goes.",
+      corp: "A mobile-first jeepney finder for Mandaue City, Cebu. Commuters can search nearby boarding points by location and filter routes by destination.",
     },
     modalDesc:
-      "Built to rescue businesses from fragile spreadsheets. Tracks SKUs, supplier restocks, POS sales, and automated profit/loss reports.",
+      "A jeepney can pass right by you and still be heading the wrong way. AsaSakay matches each boarding point to a direction of travel. The Mandaue pilot is awaiting field verification.",
     highlights: [
-      "Eliminated manual stock reconciliation errors with transactional MySQL ledger entries",
-      "Role-based permissions for cashiers, warehouse staff, and managers",
-      "Fast React + TypeScript dashboard backed by clean Laravel REST APIs",
+      "Commuters can use GPS or drop a pin without creating an account",
+      "PostGIS ranks verified boarding points by distance within a chosen radius",
+      "Admins map each direction separately and review boarding locations before publishing",
     ],
-    tags: ["Laravel", "React", "TypeScript", "MySQL"],
+    tags: ["Next.js", "TypeScript", "PostGIS", "Prisma", "MapLibre"],
     status: "In active development",
     dot: "bg-emerald-400 animate-pulse",
-    mock: "app",
-    mockTitle: "Inventory Overview",
-    mockAction: "+ New item",
+    mock: <RouteMock />,
+  },
+  {
+    key: "tindaflow",
+    title: "TindaFlow",
+    roi: "ROI: Sales, stock & utang in one place",
+    blurb: {
+      honest: "“Bayad na ba ’to?” TindaFlow keeps track of every sale, restock, and partial payment so sari-sari store owners can retire the utang notebook.",
+      corp: "A point-of-sale and inventory system for Filipino retailers that tracks sales, stock levels, customer credit, and repayments.",
+    },
+    modalDesc:
+      "TindaFlow connects the sari-sari store register to inventory and each suki’s running balance. Owners can see how much they collected today, including payments on older tabs.",
+    highlights: [
+      "Record cash, GCash, Maya, and utang sales at checkout",
+      "Apply partial payments to the oldest unpaid orders first",
+      "Restore stock automatically when an order is voided or refunded",
+    ],
+    tags: ["Laravel", "React", "TypeScript", "Inertia.js", "Tailwind CSS"],
+    status: "Not live yet",
+    dot: "bg-amber-400",
+    mock: <RegisterMock />,
   },
   {
     key: "movieflix",
@@ -112,9 +128,7 @@ const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
     status: "Live platform",
     dot: "bg-emerald-400",
-    mock: "movies",
-    mockTitle: "MovieFlix",
-    mockAction: "Browse titles",
+    mock: <MovieMock title="MovieFlix" action="Browse titles" />,
     demoUrl: "https://movie-react-steel-phi.vercel.app",
   },
   {
@@ -135,9 +149,7 @@ const projects: Project[] = [
     tags: ["Laravel", "PHP", "MySQL", "JavaScript"],
     status: "Internal deployment",
     dot: "bg-amber-400",
-    mock: "app",
-    mockTitle: "Class Scheduling",
-    mockAction: "+ New item",
+    mock: <AppMock title="Class Scheduling" action="+ New item" />,
   },
   {
     key: "nativecamp",
@@ -157,9 +169,7 @@ const projects: Project[] = [
     tags: ["ESL", "Online Learning", "Language Learning"],
     status: "Live global platform",
     dot: "bg-emerald-400",
-    mock: "app",
-    mockTitle: "Online English Class",
-    mockAction: "+ Join lesson",
+    mock: <AppMock title="Online English Class" action="+ Join lesson" />,
     demoUrl: "https://nativecamp.net/",
   },
 ];
@@ -360,6 +370,52 @@ function openMail(subject: string, body: string) {
   document.body.appendChild(a);
   a.click();
   a.remove();
+}
+
+function RouteMock() {
+  return (
+    <div className="mockup-frame relative h-44 overflow-hidden rounded-lg bg-[#e1ece7] text-[#142d32]" aria-hidden="true">
+      <svg className="absolute inset-0 size-full" viewBox="0 0 360 176" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="streets" width="68" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+            <path d="M0 38V0H68M34 0V38" fill="none" stroke="white" strokeWidth="4" />
+          </pattern>
+        </defs>
+        <rect width="360" height="176" fill="url(#streets)" />
+        <path d="M287 176Q277 125 325 94T350 0H360V176Z" fill="#a6dce8" />
+        <path d="M65 162L136 130L122 99L247 43L305 43" fill="none" stroke="#007367" strokeWidth="6" strokeLinejoin="round" />
+        <circle cx="122" cy="99" r="20" fill="#007367" opacity=".16" />
+        <circle cx="122" cy="99" r="7" fill="#007367" stroke="white" strokeWidth="3" />
+        <circle cx="247" cy="43" r="7" fill="#ffac32" stroke="white" strokeWidth="3" />
+      </svg>
+      <div className="absolute top-3 left-3 rounded-md bg-white px-3 py-1.5 text-[10px] font-bold shadow-sm">AsaSakay</div>
+      <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-lg bg-white p-2.5 text-[10px] shadow-md">
+        <span className="font-semibold">Mandaue City</span>
+        <span className="rounded bg-[#007367] px-2 py-1 text-white">Search nearby</span>
+      </div>
+    </div>
+  );
+}
+
+function RegisterMock() {
+  return (
+    <div className="mockup-frame flex h-44 flex-col gap-2 rounded-lg bg-[#102744] p-3 text-[10px] text-white" aria-hidden="true">
+      <div className="flex justify-between font-semibold">
+        <span>Tinda<span className="text-yellow-300">Flow</span></span>
+        <span>Counter register</span>
+      </div>
+      <div className="flex flex-1 flex-col justify-between rounded-md bg-sky-50 p-2.5 text-slate-800">
+        <div className="flex justify-between"><span>2 × Sardines</span><span>₱50.00</span></div>
+        <div className="flex justify-between"><span>1 × Instant noodles</span><span>₱15.00</span></div>
+        <div className="flex justify-between border-t border-dashed border-slate-300 pt-1 font-bold"><span>Total</span><span>₱65.00</span></div>
+      </div>
+      <div className="grid grid-cols-4 gap-1.5 text-center font-semibold">
+        {["Cash", "GCash", "Maya", "Utang"].map((method) => (
+          <span key={method} className="rounded bg-white/10 py-1 last:bg-yellow-300 last:text-slate-900">{method}</span>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function AppMock({ title, action }: { title: string; action: string }) {
@@ -998,11 +1054,7 @@ export default function Home() {
               >
                 <div>
                   <div className="rounded-xl bg-[#0d1017] border border-white/[0.06] p-3 mb-5 overflow-hidden">
-                    {project.mock === "movies" ? (
-                      <MovieMock title={project.mockTitle} action={project.mockAction} />
-                    ) : (
-                      <AppMock title={project.mockTitle} action={project.mockAction} />
-                    )}
+                    {project.mock}
                   </div>
                   <div className="inline-block px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 font-mono text-[10px] text-emerald-400 mb-2">
                     {project.roi}
