@@ -86,9 +86,10 @@ const projects: Project[] = [
       "Admins map each direction separately and review boarding locations before publishing",
     ],
     tags: ["Next.js", "TypeScript", "PostGIS", "Prisma", "MapLibre"],
-    status: "In active development",
-    dot: "bg-emerald-400 animate-pulse",
+    status: "Live pilot",
+    dot: "bg-emerald-400",
     mock: <RouteMock />,
+    demoUrl: "https://asasakay.vercel.app/",
   },
   {
     key: "tindaflow",
@@ -1069,7 +1070,7 @@ export default function Home() {
                       <span key={tag} className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06]">{tag}</span>
                     ))}
                   </div>
-                  <div className="flex items-center justify-between gap-3 font-mono text-[11px]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px]">
                     <span className="inline-flex items-center gap-2 text-zinc-400">
                       <span className={`w-1.5 h-1.5 rounded-full ${project.dot}`} />
                       <span>{project.status}</span>
